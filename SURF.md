@@ -60,11 +60,11 @@ SURF의 전체 흐름은 다음과 같다.
 
 ## 4. Integral Image: 왜 큰 필터도 빠르게 계산되는가
 
-Integral image는 어떤 좌표 \((x, y)\)까지의 누적합을 저장하는 표현이다.
+Integral image는 어떤 좌표 $(x, y)$까지의 누적합을 저장하는 표현이다.
 
-\[
+```math
 I_\Sigma(x, y) = \sum_{i \le x} \sum_{j \le y} I(i, j)
-\]
+```
 
 이 표현을 사용하면 임의의 직사각형 영역의 합을 **네 점 참조만으로** 계산할 수 있다.
 
@@ -109,9 +109,9 @@ SURF는 Gaussian second-order derivative를 직접 계산하지 않고,
 
 SURF는 다음과 같은 Hessian determinant 근사를 사용한다.
 
-\[
+```math
 \det(H_{\text{approx}}) = D_{xx} D_{yy} - (0.9 D_{xy})^2
-\]
+```
 
 여기서 `0.9`는 Gaussian derivative와 box filter approximation 사이의 응답 크기를 맞추기 위한 보정 계수다.
 
@@ -125,20 +125,20 @@ SURF는 다음과 같은 Hessian determinant 근사를 사용한다.
 
 SURF detector는 Hessian 행렬 기반이다.
 
-\[
+```math
 H(x, \sigma) =
 \begin{bmatrix}
 L_{xx}(x,\sigma) & L_{xy}(x,\sigma) \\
 L_{xy}(x,\sigma) & L_{yy}(x,\sigma)
 \end{bmatrix}
-\]
+```
 
 SURF는 실제 구현에서 이를 Gaussian derivative 대신 box filter approximation으로 계산하고,  
 다음 determinant를 detector score로 사용한다.
 
-\[
+```math
 \det(H_{\text{approx}}) = D_{xx} D_{yy} - (0.9 D_{xy})^2
-\]
+```
 
 왜 determinant가 좋은 기준인가?
 
@@ -224,14 +224,14 @@ Orientation이 정해진 뒤, SURF는 keypoint 주변의 `20s × 20s` 영역을 
 
 각 subregion에서 다음 네 값을 계산한다.
 
-\[
+```math
 v = \left( \sum dx,\ \sum dy,\ \sum |dx|,\ \sum |dy| \right)
-\]
+```
 
 이 네 값은 각각 다음 정보를 담는다.
 
-- \(\sum dx, \sum dy\): 방향성과 signed response 정보
-- \(\sum |dx|, \sum |dy|\): 절대 변화량과 contrast 정보
+- $\sum dx, \sum dy$: 방향성과 signed response 정보
+- $\sum |dx|, \sum |dy|$: 절대 변화량과 contrast 정보
 
 즉 SURF는 단순 gradient magnitude만 저장하지 않고,  
 **방향성과 polarity 정보까지 함께 보존**한다.
@@ -243,9 +243,9 @@ v = \left( \sum dx,\ \sum dy,\ \sum |dx|,\ \sum |dy| \right)
 
 따라서
 
-\[
+```math
 16 \times 4 = 64
-\]
+```
 
 즉 기본 SURF descriptor는 `64차원`이다.
 
@@ -437,4 +437,3 @@ Detector 단계에서 이미 계산된 값을 추가 비용 없이 재사용할 
 ## 15. 참고
 
 - Herbert Bay, Tinne Tuytelaars, Luc Van Gool, **SURF: Speeded Up Robust Features**, ECCV 2006
-
