@@ -184,7 +184,7 @@ $$
 
 이것은 적분영상 계산의 핵심이며, SURF가 box filter와 Haar wavelet을 매우 빠르게 계산할 수 있는 기하학적 기반이다.
 
-![그림 5. Integral image의 네 꼭짓점 해석과 직사각형 합 계산](https://github.com/user-attachments/assets/903cdf24-091c-4e1a-b624-f17dc8014ef0)
+![그림 5. Integral image의 네 꼭짓점 해석과 직사각형 합 계산](https://github.com/user-attachments/assets/cf17c106-46b3-4088-a918-5a8e44c5de03)
 
 **그림 5. Integral image의 네 꼭짓점 해석과 직사각형 합 계산**
 A, B, C, D는 각각 원점부터 해당 점까지의 누적 면적을 의미하며, 원하는 사각형 합은 $D - B - C + A$로 계산된다.
