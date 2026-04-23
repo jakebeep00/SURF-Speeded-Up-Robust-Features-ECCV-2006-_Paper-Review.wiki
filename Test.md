@@ -1,7 +1,3 @@
-아래는 **이미지 URL 반영 + 수식 표기 수정 완료된 최종 Wiki 마크다운 본문**입니다.
-바로 GitHub Wiki에 붙여넣을 수 있게 정리했습니다.
-
-````markdown
 # SURF Architectural Deconstruction: Engineering Logic
 
 **Paper:** *SURF: Speeded Up Robust Features* (ECCV 2006)
